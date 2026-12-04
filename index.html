@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drip Style</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#1d2a2a;--mute:#5d6b6b;--accent:#1f6f5c;--on:#fff;--line:#d8dfdb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a19;--card:#1b2625;--ink:#eef3f1;--mute:#9db0ab;--accent:#4fc3a1;--on:#0c1514;--line:#2c3b39}}
+:root[data-theme="dark"]{--bg:#121a19;--card:#1b2625;--ink:#eef3f1;--mute:#9db0ab;--accent:#4fc3a1;--on:#0c1514;--line:#2c3b39}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 32px}
+h1{font-size:clamp(2.4rem,9vw,4.5rem);font-weight:800;line-height:1;margin:0 0 16px;letter-spacing:-.03em}
+header p{max-width:46ch;color:var(--mute);font-size:1.1rem;margin:0 0 24px}
+.btn{display:inline-block;background:var(--accent);color:var(--on);text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;padding:16px 0 48px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;margin:-14px;width:calc(100% + 28px);height:calc(100% + 28px)}
+.pic{height:300px;overflow:hidden;display:flex;align-items:flex-end;padding:14px;font-size:2.6rem;font-weight:800;color:rgba(255,255,255,.9)}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{margin:0;font-size:1.15rem}
+.body p{margin:0;color:var(--mute);font-size:.95rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-weight:800;font-size:1.2rem}
+.row .btn{padding:9px 16px;font-size:.95rem}
+footer{border-top:1px solid var(--line);padding:32px 0 48px}
+footer h2{margin:0 0 8px;font-size:1.6rem}
+footer p{color:var(--mute);margin:0 0 16px}
+footer a.l{color:var(--ink);margin-right:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Drip Style</h1>
+<p>Des articles choisis avec soin, prêts à partir. Choisissez, écrivez-moi, je vous réponds le jour même.</p>
+<a class="btn" href="#articles">Voir les articles</a>
+</header>
+<main id="articles"><div class="grid" id="grid"></div></main>
+<footer id="contact">
+<h2>Commander</h2>
+<p>Cliquez sur « Commander » sous un article, ou contactez-moi directement.</p>
+<a class="btn" id="wa" href="#">WhatsApp</a>
+<p style="margin-top:16px"><a class="l" id="mail" href="#"></a><span id="tel"></span></p>
+</footer>
+</div>
+<script>
+const SHOP = {
+  whatsapp: "2250142720958",
+  email: "contact@exemple.fr",
+  tel: "01 42 72 09 58"
+};
+const ITEMS = [
+];
+const wa = t => "https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent(t);
+document.getElementById("grid").innerHTML = ITEMS.map(i => `
+<article class="item">
+<div class="pic" style="background:${i.couleur||'#222'}">${i.img?`<img src="${i.img}" alt="${i.nom}">`:i.nom.charAt(0)}</div>
+<div class="body"><h3>${i.nom}</h3><p>${i.desc}</p>
+<div class="row"><span class="price">${i.prix}</span>
+<a class="btn" href="${wa("Bonjour, je souhaite commander : " + i.nom)}">Commander</a></div></div>
+</article>`).join("");
+if(!ITEMS.length)document.getElementById("grid").innerHTML='<p style="color:var(--mute)">Nouveaux articles bientôt disponibles.</p>';
+document.getElementById("wa").href = wa("Bonjour, j’ai une question sur vos articles.");
+const m = document.getElementById("mail");
+m.href = "mailto:" + SHOP.email; m.textContent = SHOP.email;
+document.getElementById("tel").textContent = SHOP.tel;
+</script>
+</body>
+</html>
